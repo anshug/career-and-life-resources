@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use or adapt these resources, please cite them as below."
+title: "Career and Life Resources"
+type: dataset
+authors:
+  - given-names: Anshu
+    family-names: Gupta
+    affiliation: Fixin Security
+    website: "https://www.linkedin.com/in/fromanshu/"
+repository-code: "https://github.com/anshug/career-and-life-resources"
+license: CC-BY-4.0
+keywords:
+  - checklist
+  - Amex Platinum
+  - credit card benefits
+  - career resources
