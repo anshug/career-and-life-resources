@@ -62,12 +62,23 @@ No filter should hide these, whoever sends them:
 - [ ] **Turn on 2-Step Verification** or a passkey.
 - [ ] **Write down your VIPs:** family, board, manager, direct reports, assistant, key customers, lawyers.
 - [ ] **Write down the newsletters you actually read.**
-- [ ] **Know what your assistant can do.** A Gmail connector can usually search, label, archive and trash. Creating filters, unsubscribing and setting up the script often need an assistant that can use your browser while you are signed in.
+- [ ] **Know what your assistant can do.** See the table below, so you do not get stuck partway.
 - [ ] **Do one account at a time,** and tell the assistant which one.
+
+### What Your Assistant Needs
+
+| Task | Gmail connector | Assistant that can use your browser | By hand |
+|---|---|---|---|
+| Find, label, archive and trash (Prompts 1 to 4, 9 and 10) | Usually | Yes | Yes |
+| Unsubscribe (Prompt 2) | Often not | Yes | **More > Manage subscriptions** |
+| Create, edit and review filters (Prompts 5 to 8, and the filters in 9 and 10) | Often not | Yes | **Settings > Filters and Blocked Addresses** |
+| Set up the two-day script | No | Yes | [Option A](#option-a-set-it-up-yourself) |
+
+If your assistant cannot do a step, ask it for the exact text to paste and do that step yourself. If you are not sure, ask it first: "Which of these can you do in my account, and which will I need to do?"
 
 ### Prompt 0: Ground Rules
 
-Paste this at the start of every session. Fill in the brackets.
+Paste this at the start of every session, and fill in the brackets. Better still, save it as a standing instruction or project in your assistant, separate from the cleanup prompts. Then editing a cleanup prompt cannot remove a safety rule.
 
 ```text
 You are helping me clean up and organize my Gmail account: [EMAIL ADDRESS].
@@ -96,7 +107,10 @@ HOW TO REMOVE
 - "Delete" means move to Trash. Never delete permanently. Never empty Trash
   or Spam.
 - Check whole conversations, not just the matching message. A search can
-  match one automated email inside a real conversation.
+  match one automated email inside a real conversation. If a conversation
+  mixes automated mail with messages from a real person, leave all of it
+  alone and list it for me.
+- Do not search or change anything in Trash or Spam unless I ask.
 - Match exact sender addresses, not display names or loose keywords.
 - Before each batch, confirm that every selected conversation is on the
   approved list. If the count is different from what I approved, stop.
@@ -165,25 +179,31 @@ Reply with just the numbers, for example: `1, 2, 4, 6. Keep anything from Acme.`
 | Past meeting invitations | `subject:invitation filename:ics older_than:30d` | Go by the meeting date, not the email date. Keep recurring meetings and threads with replies. |
 | Booking notices | `from:(calendly.com OR cal.com) older_than:30d` | Keep notices for future meetings. |
 | Past events | `from:(luma-mail.com OR eventbrite.com OR partiful.com) older_than:30d` | Keep future events, paid orders, and proof of attendance for credits or expenses. |
-| Expired codes | `subject:("verification code" OR "one-time" OR "login code") older_than:7d` | Delete the codes only. Keep recovery or backup codes. |
+| Expired codes | `subject:("verification code" OR "security code" OR "access code" OR "login code" OR passcode OR "one-time") older_than:7d` | Delete the codes only. Keep recovery or backup codes. If you get mail in other languages, add those words too. |
 | Bounces | `from:(mailer-daemon OR postmaster) older_than:30d` | Check which messages never arrived, and save the bad addresses. Bounces often sit inside real conversations. |
 | Automatic replies | `subject:("automatic reply" OR "out of office") older_than:30d` | Some name a replacement contact or say the person has left. |
 | Stale account notices | `subject:("new sign-in" OR "password reset") older_than:1y` | Archive rather than delete. Keep them all if you suspect a compromise. |
 
-Searches only find candidates. Never select all and delete from a search alone.
+Searches only find candidates, and no search catches everything. Never select all and delete from a search alone.
 
 ### Prompt 2: Remove What You Approved
 
 ```text
 Approved: [NUMBERS]. Exceptions: [ANY].
 
-1. Show me the exact sender addresses and the conversation count per group.
+1. Before you change anything, repeat my NEVER DELETE rules in one line and
+   show me a dry-run table: group, exact sender addresses, the search you
+   used, number of conversations, oldest and newest date, 3 sample subjects.
+   Then wait for me to say go.
 2. Unsubscribe first, from senders still emailing me.
-3. Move the approved conversations to Trash, in small batches.
+3. Move a first batch of 25 conversations to Trash, then stop so I can check
+   them. After I say continue, use batches of up to 100.
 4. Skip anything on the NEVER DELETE list, even inside an approved group,
    and list what you skipped.
-5. Search again to confirm the result, and report any unsubscribe that
-   failed or needs me.
+5. Stop if a count does not match the dry-run table.
+6. Search again to confirm the result. Give me a final table of what was
+   moved, with the search that finds it in Trash, and report any unsubscribe
+   that failed or needs me.
 ```
 
 ### Prompt 3: Go Deeper, One Year at a Time
@@ -216,12 +236,14 @@ Use a few top-level labels and nest everything else under them. A long label lis
 
 | Top level | Nested examples | Inbox behavior |
 |---|---|---|
-| **Admin** | Bills (one sub-label per vendor), Legal, Insurance, Travel | Paid receipts skip the inbox. Anything unpaid or urgent stays. |
+| **Admin** | Bills, Legal, Insurance, Travel | Paid receipts skip the inbox. Anything unpaid or urgent stays. |
 | **Ops** | LinkedIn, Calendar Replies, Bookings, Shipping, Meeting Notes, Job Applications, Product Updates | Skips the inbox, or leaves after two days |
 | **Events** | Registrations, Reminders, Host Notices | Skips the inbox, or leaves after two days |
-| **Newsletters** | One sub-label per newsletter, or by topic | Skips the inbox. Read on your schedule. |
+| **Newsletters** | By topic, or one sub-label each if you have only a few | Skips the inbox. Read on your schedule. |
 | **Money In** | Payouts, Client Payments | **Label only. Always stays in the inbox.** |
 | **Review** | Large Attachments, Sensitive | **Label only.** Lists to work through for [storage space](#free-up-storage) and [privacy](#protect-sensitive-attachments). |
+
+**Start with one Bills label.** Add a vendor sub-label only where you look that vendor up often, or need its bills separately for taxes, expenses or an audit. The same goes for newsletters: group them by topic unless you have only a few. Every sub-label needs its own filter to maintain.
 
 ### Prompt 4: Create the Labels
 
@@ -245,7 +267,7 @@ The goal: Ops email skips the inbox, and anything urgent still reaches you.
 ### How Gmail Filters Behave
 
 - **Every matching filter runs.** There is no priority order. An "important" filter cannot rescue an email that another filter archives, so put the exceptions inside each filter that skips the inbox.
-- **One label per filter.** Each vendor sub-label needs its own filter.
+- **One label per filter.** A filter can cover many senders, but it can apply only one label.
 - **Filters act on single messages.** A reply is filtered only if it also matches.
 - **Filters cannot wait.** They act on arrival. For "archive after two days", use [Step 5](#step-5-archive-automatically-after-two-days).
 - **List word variants.** Excluding "lead" does not exclude "leads". Add both.
@@ -305,10 +327,10 @@ from:(calendly.com OR cal.com OR savvycal.com) subject:("new event" OR confirmed
 
 Use this only if bookings already appear on your calendar.
 
-**7. Paid Receipts** > `Admin/Bills/[Vendor]`
+**7. Paid Receipts** > `Admin/Bills`
 
 ```text
-from:([EXACT VENDOR ADDRESS]) subject:(receipt OR "payment received" OR "payment successful" OR "payment confirmation") -subject:("past due" OR overdue OR unpaid OR "payment due" OR "due soon" OR "payment request" OR failed OR declined OR refund OR suspended OR suspension OR "final notice" OR "action required" OR reminder OR expiring OR renewal)
+from:([EXACT VENDOR ADDRESSES]) subject:(receipt OR "payment received" OR "payment successful" OR "payment confirmation") -subject:("past due" OR overdue OR unpaid OR "payment due" OR "due soon" OR "payment request" OR failed OR declined OR refund OR suspended OR suspension OR "final notice" OR "action required" OR reminder OR expiring OR renewal)
 ```
 
 Always use exact vendor addresses here. Never filter bills on keywords alone. "Your invoice is available" stays in the inbox because it may still be unpaid. Add `invoice` only for vendors on autopay. Payment platforms such as Stripe and QuickBooks send for many companies, and they send both bills and payments to you.
@@ -325,10 +347,10 @@ from:(ups.com OR fedex.com OR usps.com OR dhl.com OR narvar.com) subject:(shippe
 from:(no-reply@zoom.us OR otter.ai OR fireflies.ai OR fathom.video OR read.ai) subject:("meeting assets" OR "meeting recap" OR "meeting summary" OR "meeting report" OR recording) -subject:(billing OR payment OR "storage" OR "will be deleted" OR "action required")
 ```
 
-**10. Newsletters** > `Newsletters/[Name]`
+**10. Newsletters** > `Newsletters/[Topic]`
 
 ```text
-from:([EXACT NEWSLETTER ADDRESS])
+from:([EXACT NEWSLETTER ADDRESSES])
 ```
 
 If the sender also handles your membership, add `-subject:(renewal OR membership OR receipt OR event)`.
@@ -476,6 +498,7 @@ const MAX_ARCHIVED_PER_RUN = 200;
 function archiveAfterDays() {
   const labels = Gmail.Users.Labels.list('me').labels || [];
   let archived = 0;
+  let failed = 0;
 
   for (const rule of RULES) {
     if (!(rule.days >= 1)) throw new Error('Set days to 1 or more: ' + rule.label);
@@ -493,24 +516,31 @@ function archiveAfterDays() {
         return;
       }
 
-      const thread = Gmail.Users.Threads.get('me', id, {
-        format: 'metadata',
-        metadataHeaders: ['Subject'],
-      });
-      const reason = reasonToKeep_(thread, cutoff);
-      if (reason) {
-        console.log('KEEP (' + reason + '): ' + subjectOf_(thread.messages[0]));
-        continue;
-      }
+      try {
+        const thread = Gmail.Users.Threads.get('me', id, {
+          format: 'metadata',
+          metadataHeaders: ['Subject'],
+        });
+        const reason = reasonToKeep_(thread, cutoff);
+        if (reason) {
+          console.log('KEEP (' + reason + '): ' + subjectOf_(thread.messages[0]));
+          continue;
+        }
 
-      if (!DRY_RUN) {
-        Gmail.Users.Threads.modify({ removeLabelIds: ['INBOX'] }, 'me', id);
+        if (!DRY_RUN) {
+          Gmail.Users.Threads.modify({ removeLabelIds: ['INBOX'] }, 'me', id);
+        }
+        archived++;
+        console.log((DRY_RUN ? 'WOULD ARCHIVE: ' : 'ARCHIVED: ') + subjectOf_(thread.messages[0]));
+      } catch (error) {
+        failed++;
+        console.error('SKIPPED after an error: ' + error.message);
       }
-      archived++;
-      console.log((DRY_RUN ? 'WOULD ARCHIVE: ' : 'ARCHIVED: ') + subjectOf_(thread.messages[0]));
     }
   }
   console.log((DRY_RUN ? 'Test run, nothing changed. Would archive: ' : 'Archived: ') + archived);
+  // Fail at the end, so Google emails you but one bad conversation blocks nothing.
+  if (failed) throw new Error(failed + ' conversation(s) could not be checked. See the log.');
 }
 
 function findThreadIds_(labelId, days) {
@@ -866,6 +896,7 @@ Each of these came up in a real cleanup or while testing these filters on real m
 
 | Date | Change |
 |---|---|
+| January 1, 2027 | After reviewer feedback: a dry-run table and batch limits in Prompt 2, a table of what your assistant needs, simpler bill labels, a wider search for one-time codes, and error handling in the script. |
 | January 1, 2027 | Added [Protect Sensitive Attachments](#protect-sensitive-attachments): a review label, searches, steps to move files to an encrypted vault, and Prompt 10. |
 | January 1, 2027 | Added [Free Up Storage](#free-up-storage): a large attachments label, space-saving searches, Prompt 9 and shortcuts to avoid. Based on the Tejas [Gmail Cleanup Tips](https://tejascybernetwork.notion.site/Project-S-Skills-Gmail-Cleanup-Tips-2e4804f8dbd480119c71e1832bb4e1ef). |
 | December 31, 2026 | First version |
