@@ -44,10 +44,11 @@ This clears the backlog without sorting it, and deletes nothing. You do not need
 2. Search `in:inbox older_than:90d {unpaid "past due" "payment due" "action required"}` and star anything you still need to handle.
 3. Search `in:inbox older_than:90d`. Tick the box at the top, then click **Select all conversations that match this search**.
 4. Give them all a new label, `Old Inbox`. Do not archive them yet.
-5. Search `label:old-inbox {newer_than:90d is:starred}`, select everything it finds and remove the label. Do the same with `label:old-inbox from:([YOUR VIPS])`. This step matters: an old conversation with a reply from yesterday also matches step 3.
-6. Search `label:old-inbox in:inbox`, select all as in step 3, and archive.
-7. Go to [Step 3: Set Up Filters](#step-3-set-up-filters) and add filters 1 (events), 2 (LinkedIn) and 5 (calendar replies), so the noise does not come back.
-8. Put the [weekly check](#step-6-keep-it-clean) on your calendar.
+5. Search `label:old-inbox {newer_than:90d is:starred}`, select everything it finds and remove the label. Do the same with `label:old-inbox {from:([YOUR VIPS]) to:([YOUR VIPS])}`, with OR between the addresses. This step matters: an old conversation with a reply from yesterday also matches step 3.
+6. Open **Drafts**. If a conversation you still plan to answer has the `Old Inbox` label, remove it. Check by eye, because Gmail does not put labels on drafts and a search can miss them.
+7. Search `label:old-inbox in:inbox`, select all as in step 3, and archive.
+8. Go to [Step 3: Set Up Filters](#step-3-set-up-filters) and add filters 1 (events), 2 (LinkedIn) and 5 (calendar replies), so the noise does not come back.
+9. Put the [weekly check](#step-6-keep-it-clean) on your calendar.
 
 To undo it, search `label:old-inbox` and move everything back to the inbox.
 
@@ -176,10 +177,10 @@ An executive assistant or chief of staff can do much of this for you.
 
 | Part of the runbook | Who | How to split it |
 |---|---|---|
-| [Before You Start](#before-you-start) | Both | You write the VIP and never-delete lists, and check legal holds and AI policy. Either of you exports the filters. |
+| [Before You Start](#before-you-start) | Both | You write the VIP and never-delete lists, and check legal holds and AI policy. You export the filters and share the file with them. |
 | [Step 1: Clean Up](#step-1-clean-up) | Assistant, with your approval | They prepare the numbered list. You approve the numbers before anything goes to Trash. |
 | [Step 2: Labels](#step-2-set-up-labels) | Assistant | You agree the label names first. |
-| [Step 3](#step-3-set-up-filters) and [Step 4: Filters](#step-4-review-and-consolidate-filters) | Assistant drafts, you approve | They write and test each search. If they cannot see your filter settings, you create the filters or import the file they prepare. |
+| [Step 3](#step-3-set-up-filters) and [Step 4: Filters](#step-4-review-and-consolidate-filters) | Assistant drafts, you approve | They write and test each search, and review your current filters from the exported file. Plan to create or import the filters yourself, because Google does not clearly say whether a delegate can change them. |
 | [Step 5: Two-day script](#step-5-archive-automatically-after-two-days) | You | It runs with your account's permission, so only you should approve it. Use Option A. |
 | [Step 6: Upkeep](#step-6-keep-it-clean) | Assistant | They do the daily and weekly checks and tell you about anything a filter hid by mistake. |
 | [Free Up Storage](#free-up-storage) | Assistant, with your approval | They list the large emails. You empty Trash. |
@@ -240,7 +241,7 @@ Reply with just the numbers, for example: `1, 2, 4, 6. Keep anything from Acme.`
 
 Searches only find candidates, and no search catches everything. Never select all and delete from a search alone.
 
-**Exclusions in a search are not a safety net.** Adding `-in:sent -is:starred` looks like it protects conversations you replied to or starred. It does not. Gmail shows a conversation if any one message in it matches. In a test on a real inbox, 6 of 49 results were still conversations the owner had replied to. Check the whole conversation.
+**Exclusions in a search are not a safety net.** Adding `-in:sent -is:starred` looks like it protects conversations you replied to or starred. It does not. Gmail shows a conversation if any one message in it matches. In a test on a real inbox through a Gmail connector, 6 of 49 results were still conversations the owner had replied to. Check the whole conversation.
 
 ### Prompt 2: Remove What You Approved
 
@@ -455,7 +456,8 @@ Rules:
 - Apply the label and Skip the Inbox only. Never choose "Delete it". Never
   turn on "Never send it to Spam".
 - If you cannot create filters yourself, give me a Gmail filter file (.xml) to
-  import. It must not include shouldNeverSpam, shouldTrash or forwardTo.
+  import. It must not include shouldNeverSpam, shouldTrash, shouldMarkAsRead or
+  forwardTo.
 - Ask me before applying a filter to existing mail. Leave upcoming events,
   trips, meetings and unpaid bills in the inbox.
 
@@ -565,11 +567,13 @@ function archiveAfterDays() {
   const labels = Gmail.Users.Labels.list('me').labels || [];
   let archived = 0;
   let failed = 0;
-  let outOfTime = false;
+  const unfinished = [];
   const started = Date.now();
 
   allRules:
-  for (const rule of RULES) {
+  for (const [index, rule] of RULES.entries()) {
+    // Each label gets its share of the time, so one busy label cannot block the rest.
+    const stopAt = started + (MAX_RUN_MS * (index + 1)) / RULES.length;
     if (!(rule.days >= 1)) throw new Error('Set days to 1 or more: ' + rule.label);
 
     const label = labels.find((l) => l.name === rule.label);
@@ -584,9 +588,9 @@ function archiveAfterDays() {
         console.warn('Limit reached. The rest will be handled on the next run.');
         break allRules;
       }
-      if (Date.now() - started > MAX_RUN_MS) {
-        outOfTime = true;
-        break allRules;
+      if (Date.now() > stopAt) {
+        unfinished.push(rule.label);
+        break;
       }
 
       try {
@@ -613,8 +617,12 @@ function archiveAfterDays() {
   }
   console.log((DRY_RUN ? 'Test run, nothing changed. Would archive: ' : 'Archived: ') + archived);
   // Fail at the end, so Google emails you but one bad conversation blocks nothing.
-  if (failed) throw new Error(failed + ' conversation(s) could not be checked. See the log.');
-  if (outOfTime) throw new Error('Ran out of time. Clear old mail that stays under these labels, then run again.');
+  const problems = [];
+  if (failed) problems.push(failed + ' conversation(s) could not be checked. See the log.');
+  if (unfinished.length) {
+    problems.push('Ran out of time on: ' + unfinished.join(', ') + '. Clear old inbox mail under these labels.');
+  }
+  if (problems.length) throw new Error(problems.join(' '));
 }
 
 function findThreadIds_(labelId, days) {
@@ -623,6 +631,7 @@ function findThreadIds_(labelId, days) {
   do {
     const options = {
       labelIds: ['INBOX', labelId],
+      // -is:starred only saves time. reasonToKeep_ does the real check.
       q: 'older_than:' + days + 'd -is:starred',
       maxResults: 100,
     };
@@ -990,6 +999,7 @@ Each of these came up in a real cleanup or while testing these filters on real m
 
 | Date | Change |
 |---|---|
+| January 1, 2027 | After a fourth review: the script shares its time between labels and reports every problem in one message, and the Fast Track now protects drafts and mail you sent to VIPs. |
 | January 1, 2027 | After a third review: a table of who does what when you share the work, a filter backup and weekly check in the Fast Track, and an optional line in the script to keep Important mail. |
 | January 1, 2027 | After a second review: a fast track, sharing the work with an assistant, a warning about browser assistants, filter files, a weekly body search, no permanent filters for sensitive mail, and a script that reports errors and stops before Google's time limit. |
 | January 1, 2027 | After reviewer feedback: a dry-run table and batch limits in Prompt 2, a table of what your assistant needs, simpler bill labels, a wider search for one-time codes, and error handling in the script. |
@@ -1012,6 +1022,7 @@ Found a better filter, or a sender domain that has changed? [Open an issue](http
 - [Apps Script manifests](https://developers.google.com/apps-script/concepts/manifests) and [installable triggers](https://developers.google.com/apps-script/guides/triggers/installable) (Google for Developers)
 - [Apps Script quotas](https://developers.google.com/apps-script/guides/services/quotas) (Google for Developers)
 - [Search and filter messages](https://developers.google.com/workspace/gmail/api/guides/filtering) and [how exclusions work on conversations](https://developers.google.com/workspace/gmail/api/reference/mcp/tools_list/search_threads) (Google for Developers)
+- [Manage labels](https://developers.google.com/workspace/gmail/api/guides/labels), including why drafts cannot have them (Google for Developers)
 - [Delegate and collaborate on email](https://support.google.com/mail/answer/138350) (Gmail Help)
 - [Retain Gmail messages with Vault](https://support.google.com/vault/answer/2535539) (Google Vault Help)
 
