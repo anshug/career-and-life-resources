@@ -58,9 +58,12 @@ h1{margin:0;font-weight:700;font-size:clamp(38px,5.4vw,66px);line-height:1.06;le
 .doc p,.doc ul,.doc ol{margin:0 0 16px}
 .doc ul,.doc ol{padding-left:24px}
 .doc li{margin:0 0 8px}
+.doc li a{overflow-wrap:anywhere}
 .doc li::marker{color:var(--red)}
 .doc li.task{list-style:none;position:relative;margin-left:-24px;padding-left:32px}
-.doc li.task span{position:absolute;left:0;top:5px;width:18px;height:18px;border:2px solid var(--red);border-radius:5px}
+.doc li.task input{position:absolute;left:0;top:4px;width:20px;height:20px;margin:0;accent-color:var(--red);cursor:pointer}
+.doc li.task input:focus-visible{outline:3px solid #ff9a90;outline-offset:2px}
+.doc li.task ul{margin:6px 0 12px;font-size:16px}
 .doc code{font:.88em/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#fbf3f2;padding:2px 6px;border-radius:6px;overflow-wrap:anywhere}
 .doc blockquote{margin:0 0 20px;padding:20px 24px;background:#fbf3f2;border-radius:16px}
 .doc blockquote p{margin:0}
@@ -141,6 +144,13 @@ document.querySelectorAll(".code button").forEach(function(b){
 b.addEventListener("click",function(){
 navigator.clipboard.writeText(b.nextElementSibling.textContent.trimEnd()).then(function(){b.textContent="Copied"},function(){b.textContent="Select and copy"});
 setTimeout(function(){b.textContent="Copy"},2000)})});
+var store="ticks:"+location.pathname,ticks={};
+try{ticks=JSON.parse(localStorage.getItem(store))||{}}catch(e){}
+document.querySelectorAll(".task input").forEach(function(c){
+var h=c.closest("li").parentNode.previousElementSibling;while(h&&!/^H[23]$/.test(h.tagName))h=h.previousElementSibling;
+var k=(h?h.id:"")+"|"+c.getAttribute("aria-label");c.checked=!!ticks[k];
+c.addEventListener("change",function(){if(c.checked)ticks[k]=1;else delete ticks[k];
+try{localStorage.setItem(store,JSON.stringify(ticks))}catch(e){}})});
 if(matchMedia("(max-width:900px)").matches){var d=document.querySelector(".toc details");if(d)d.open=false}
 </script>
 </body>

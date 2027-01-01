@@ -1,8 +1,19 @@
+![Power Outage Checklist: what to buy, what to do before a storm and how to stay safe. By Anshu Gupta, Founder and CISO, Fixin Security, with the Tejas, G-CISO and Fixin Security logos.](../assets/banner-power-outage-checklist.jpg)
+
+<p align="center">
+<a href="https://www.anshugupta.com/"><img src="../assets/social/btn-website.png" height="34" alt="Website"></a>
+<a href="https://www.linkedin.com/in/fromanshu/"><img src="../assets/social/btn-linkedin.png" height="34" alt="LinkedIn"></a>
+<a href="https://www.youtube.com/@tohimanshu"><img src="../assets/social/btn-youtube.png" height="34" alt="YouTube"></a>
+<a href="https://twitter.com/fromanshu"><img src="../assets/social/btn-x.png" height="34" alt="X"></a>
+<a href="https://www.instagram.com/fromanshugupta/"><img src="../assets/social/btn-instagram.png" height="34" alt="Instagram"></a>
+<a href="https://calendly.com/fixinsecurity/30-minute-consult"><img src="../assets/social/btn-book.png" height="34" alt="Book a Call"></a>
+</p>
+
 # Power Outage Checklist
 
 **What to buy, what to do before a storm, how to stay safe while the power is out and what to check when it comes back.** By [Anshu Gupta](https://www.linkedin.com/in/fromanshu/).
 
-**[Open the Google Sheet](https://docs.google.com/spreadsheets/d/1VVQ7AWmwChUR44fdZo_cVlV3e0Qp_pg5D5-BcSPKHlE/edit?usp=sharing)** | [Make your own copy](https://docs.google.com/spreadsheets/d/1VVQ7AWmwChUR44fdZo_cVlV3e0Qp_pg5D5-BcSPKHlE/copy) | [Download as Excel](https://docs.google.com/spreadsheets/d/1VVQ7AWmwChUR44fdZo_cVlV3e0Qp_pg5D5-BcSPKHlE/export?format=xlsx) | [Web page](https://www.fixinsecurity.com/power-outage-checklist.html)
+**[Open the Google Sheet](https://docs.google.com/spreadsheets/d/1VVQ7AWmwChUR44fdZo_cVlV3e0Qp_pg5D5-BcSPKHlE/edit?usp=sharing)** | [Make your own copy](https://docs.google.com/spreadsheets/d/1VVQ7AWmwChUR44fdZo_cVlV3e0Qp_pg5D5-BcSPKHlE/copy) | [Download as Excel](https://docs.google.com/spreadsheets/d/1VVQ7AWmwChUR44fdZo_cVlV3e0Qp_pg5D5-BcSPKHlE/export?format=xlsx) | [Web page you can tick off](https://anshug.github.io/career-and-life-resources/power-outage-checklist/) | [On Fixin Security](https://www.fixinsecurity.com/power-outage-checklist.html)
 
 A long outage can take out heat, water, refrigeration, phones and card payments at the same time. This checklist covers what to buy, what to do before a storm, how to stay safe while the power is out and what to check when it comes back. It leans toward winter storms, and most of it applies to any outage.
 
@@ -265,7 +276,7 @@ A long outage can take out heat, water, refrigeration, phones and card payments 
 
 ### Evacuation
 
-- [ ] **Evacuate safely if any of these conditions on the right are met**
+- [ ] **Evacuate safely if any of these conditions are met**
   - Indoor temperatures drop below 50°F and cannot be maintained
   - Medical emergencies or critical equipment failures
   - Carbon monoxide detector alarms or anyone shows symptoms

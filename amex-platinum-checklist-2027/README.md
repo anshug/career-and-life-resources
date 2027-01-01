@@ -1,8 +1,19 @@
+![Amex Platinum Checklist (2027): use every credit, month by month, before it expires. By Anshu Gupta, Founder and CISO, Fixin Security, with the Tejas, G-CISO and Fixin Security logos.](../assets/banner-amex-platinum-checklist-2027.jpg)
+
+<p align="center">
+<a href="https://www.anshugupta.com/"><img src="../assets/social/btn-website.png" height="34" alt="Website"></a>
+<a href="https://www.linkedin.com/in/fromanshu/"><img src="../assets/social/btn-linkedin.png" height="34" alt="LinkedIn"></a>
+<a href="https://www.youtube.com/@tohimanshu"><img src="../assets/social/btn-youtube.png" height="34" alt="YouTube"></a>
+<a href="https://twitter.com/fromanshu"><img src="../assets/social/btn-x.png" height="34" alt="X"></a>
+<a href="https://www.instagram.com/fromanshugupta/"><img src="../assets/social/btn-instagram.png" height="34" alt="Instagram"></a>
+<a href="https://calendly.com/fixinsecurity/30-minute-consult"><img src="../assets/social/btn-book.png" height="34" alt="Book a Call"></a>
+</p>
+
 # Amex Platinum Month-by-Month Checklist (2027)
 
 **What to do each month to use every Amex Platinum credit in 2027, with one-time enrollments, deadlines and a tracker.** By [Anshu Gupta](https://www.linkedin.com/in/fromanshu/).
 
-**[Open the Google Sheet](https://docs.google.com/spreadsheets/d/1GajRV3wSuhS1aZ3QsET5gjEvXOxXELPi_goytF0EiWk/edit?usp=sharing)** | [Make your own copy](https://docs.google.com/spreadsheets/d/1GajRV3wSuhS1aZ3QsET5gjEvXOxXELPi_goytF0EiWk/copy) | [Download as Excel](https://docs.google.com/spreadsheets/d/1GajRV3wSuhS1aZ3QsET5gjEvXOxXELPi_goytF0EiWk/export?format=xlsx) | [Web page](https://www.anshugupta.com/resources/amex-platinum-checklist-2027)
+**[Open the Google Sheet](https://docs.google.com/spreadsheets/d/1GajRV3wSuhS1aZ3QsET5gjEvXOxXELPi_goytF0EiWk/edit?usp=sharing)** | [Make your own copy](https://docs.google.com/spreadsheets/d/1GajRV3wSuhS1aZ3QsET5gjEvXOxXELPi_goytF0EiWk/copy) | [Download as Excel](https://docs.google.com/spreadsheets/d/1GajRV3wSuhS1aZ3QsET5gjEvXOxXELPi_goytF0EiWk/export?format=xlsx) | [Web page you can tick off](https://anshug.github.io/career-and-life-resources/amex-platinum-checklist-2027/) | [On anshugupta.com](https://www.anshugupta.com/resources/amex-platinum-checklist-2027)
 
 The American Express Platinum Card (U.S. personal card) has an $895 annual fee and up to $2,994.40 a year in recurring credits. Most of those credits expire monthly, quarterly or twice a year, and nothing rolls over. Benefits were last checked on **26 December 2026**.
 
