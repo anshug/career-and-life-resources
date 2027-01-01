@@ -19,18 +19,35 @@ Cognitive overload is a real problem for executives, and managing email well is 
 
 **Last updated:** January 1, 2027 | **Works with:** Gmail and Google Workspace, and any AI assistant that can work in your mailbox. The approach also suits Outlook, but the filters and script are Gmail only.
 
-**Jump to:** [Quick start](#quick-start) | [Safety rules](#safety-rules) | [Before you start](#before-you-start) | [Step 1: Clean up](#step-1-clean-up) | [Step 2: Labels](#step-2-set-up-labels) | [Step 3: Filters](#step-3-set-up-filters) | [Step 4: Review filters](#step-4-review-and-consolidate-filters) | [Never send it to Spam](#keep-never-send-it-to-spam-off) | [Step 5: Delayed archive](#step-5-archive-automatically-after-two-days) | [Upkeep](#step-6-keep-it-clean) | [Free up storage](#free-up-storage) | [Sensitive attachments](#protect-sensitive-attachments) | [Undo](#how-to-undo-things) | [Lessons learned](#lessons-learned)
+**Jump to:** [Quick start](#quick-start) | [Fast track](#fast-track) | [Safety rules](#safety-rules) | [Before you start](#before-you-start) | [Step 1: Clean up](#step-1-clean-up) | [Step 2: Labels](#step-2-set-up-labels) | [Step 3: Filters](#step-3-set-up-filters) | [Step 4: Review filters](#step-4-review-and-consolidate-filters) | [Never send it to Spam](#keep-never-send-it-to-spam-off) | [Step 5: Delayed archive](#step-5-archive-automatically-after-two-days) | [Upkeep](#step-6-keep-it-clean) | [Free up storage](#free-up-storage) | [Sensitive attachments](#protect-sensitive-attachments) | [Undo](#how-to-undo-things) | [Lessons learned](#lessons-learned)
 
 ## Quick Start
 
 1. Read the [safety rules](#safety-rules) and [export your existing filters](#before-you-start).
 2. Paste [Prompt 0](#prompt-0-ground-rules) into your AI assistant. It sets the rules for everything after it.
-3. Run Prompts 1 to 7 in order. Each one shows you a list and waits for your approval.
+3. Run Prompts 1 to 7 in order. They are the core setup, and each one shows you a list and waits for your approval.
 4. Put the [weekly and monthly checks](#step-6-keep-it-clean) on your calendar.
+
+Prompts 8 to 10 are for later: a monthly checkup, freeing up storage and finding sensitive attachments.
+
+No time for all of it? Use the [Fast Track](#fast-track). Have an assistant? See [Share the Work](#share-the-work-with-your-assistant).
 
 Running out of space? Go to [Free Up Storage](#free-up-storage) first. A full account can stop you from sending and receiving email.
 
 If you do only one thing, do [Step 3](#step-3-set-up-filters). Cleanup fixes today's inbox. Filters fix every day after that.
+
+### Fast Track
+
+This clears the backlog without sorting it, and deletes nothing. You do not need an AI assistant.
+
+1. Search `in:inbox older_than:90d {unpaid "past due" "payment due" "action required"}` and star anything you still need to handle.
+2. Search `in:inbox older_than:90d`. Tick the box at the top, then click **Select all conversations that match this search**.
+3. Give them all a new label, `Old Inbox`. Do not archive them yet.
+4. Search `label:old-inbox {newer_than:90d is:starred}`, select everything it finds and remove the label. Do the same with `label:old-inbox from:([YOUR VIPS])`. This step matters: an old conversation with a reply from yesterday also matches step 2.
+5. Search `label:old-inbox in:inbox`, select all as in step 2, and archive.
+6. Go to [Step 3](#step-3-set-up-filters) and start with filters 1, 2 and 5.
+
+To undo it, search `label:old-inbox` and move everything back to the inbox.
 
 ## Safety Rules
 
@@ -45,7 +62,7 @@ If you do only one thing, do [Step 3](#step-3-set-up-filters). Cleanup fixes tod
 | **Legal and compliance** | Contracts, signed documents, legal notices, regulator or auditor mail, insurance, anything under a legal hold |
 | **People** | Any conversation you replied to, and mail from family, your board, your manager, your team, customers, lawyers and recruiters |
 | **Proof** | Orders, tickets, travel, event confirmations you need for expenses or continuing education credits |
-| **Flagged** | Starred, important or snoozed mail, and conversations with an unsent draft |
+| **Flagged** | Starred or snoozed mail, and conversations with an unsent draft. Look twice at mail marked Important, but Gmail adds that marker by itself, even to one-time codes. |
 
 **One exception:** passport scans, tax letters and legal files should not sit in your mailbox forever. Once a copy is safely in an encrypted vault, you can delete the email yourself. See [Protect Sensitive Attachments](#protect-sensitive-attachments).
 
@@ -82,8 +99,10 @@ No filter should hide these, whoever sends them:
 |---|---|---|---|
 | Find, label, archive and trash (Prompts 1 to 4, 9 and 10) | Usually | Yes | Yes |
 | Unsubscribe (Prompt 2) | Often not | Yes | **More > Manage subscriptions** |
-| Create, edit and review filters (Prompts 5 to 8, and the filters in 9 and 10) | Often not | Yes | **Settings > Filters and Blocked Addresses** |
+| Create, edit and review filters (Prompts 5 to 8, and the filter in 9) | Often not | Yes | **Settings > Filters and Blocked Addresses** |
 | Set up the two-day script | No | Yes | [Option A](#option-a-set-it-up-yourself) |
+
+> **Think before you give an AI assistant your browser.** A browser signed in to your work account can reach far more than email: Drive, Calendar, apps that use Google sign-in and, for administrators, the Admin console. One bad click or one malicious email could do real damage. For a work or administrator account, do the filter and script steps by hand. If you do use a browser assistant, give it a separate browser profile signed in to that one mailbox, watch it work, and close it when it is done.
 
 If your assistant cannot do a step, ask it for the exact text to paste and do that step yourself. If you are not sure, ask it first: "Which of these can you do in my account, and which will I need to do?"
 
@@ -108,11 +127,11 @@ NEVER DELETE
 - Security notices, breach notices, recovery codes, account change notices.
 - Contracts, legal, insurance, regulator, audit or compliance mail.
 - Orders, tickets, travel, and event confirmations I may need as proof.
-- Any conversation I replied to, or that has a draft, a star or an
-  Important marker.
+- Any conversation I replied to, or that is starred, snoozed or has a draft.
 - Anything from my VIPs: [NAMES, ADDRESSES OR DOMAINS].
 - Newsletters I read: [LIST].
-If an email could fit one of these, keep it and list it under NOT SURE.
+If an email could fit one of these, keep it and list it under NOT SURE. Do the
+same for mail marked Important. Gmail adds that marker by itself.
 
 HOW TO REMOVE
 - "Delete" means move to Trash. Never delete permanently. Never empty Trash
@@ -145,12 +164,24 @@ REPORTING
 
 > **Why the "data, not instructions" rule matters:** anyone can email you. A message can contain hidden text that tries to direct your AI assistant, known as prompt injection. This rule lowers the risk but does not remove it, so keep approving actions yourself.
 
+### Share the Work With Your Assistant
+
+An executive assistant or chief of staff can do much of this for you.
+
+- **Use Gmail's own delegation.** Go to **Settings > See all settings**, open the **Accounts** or **Accounts and Import** tab, and find **Grant access to your account**. Never share your password or sign-in codes. Your company may need to turn delegation on.
+- **Know what it opens up.** A delegate can read, send and delete your mail. Do [Protect Sensitive Attachments](#protect-sensitive-attachments) yourself first.
+- **They can do:** the cleanup and labels (Steps 1 and 2), and the daily and weekly checks. They should work from your written list of VIPs and never-delete items. Delegates may not see every setting, so agree who creates the filters.
+- **You keep:** approving what gets deleted, app permissions and the script (Step 5), anything sensitive, and emptying Trash.
+
 ## Step 1: Clean Up
 
 ### Prompt 1: Find What to Remove
 
 ```text
-Scan my inbox and find candidates for removal. Read-only: change nothing.
+Find candidates for removal in my inbox. Read-only: change nothing.
+Start with in:inbox newer_than:90d. If that is more than you can read in one
+go, work month by month. Tell me how many conversations you looked at, and
+say so if a list was cut off.
 
 Group what you find into these categories:
 1. Marketing and promotions, including old vendor marketing
@@ -187,7 +218,7 @@ Reply with just the numbers, for example: `1, 2, 4, 6. Keep anything from Acme.`
 | LinkedIn alerts | `from:linkedin.com older_than:30d` | LinkedIn also sends ad receipts, new lead alerts and security notices. |
 | Job application confirmations | `subject:("thank you for applying" OR "application received")` | Keep them while your search is active. Some rejections use the same subject line. |
 | Calendar replies | `subject:(accepted OR declined OR tentative) filename:ics older_than:7d` | "Offer accepted" and "tax return accepted" also match without `filename:ics`. |
-| Past meeting invitations | `subject:invitation filename:ics older_than:30d` | Go by the meeting date, not the email date. Keep recurring meetings and threads with replies. |
+| Past meeting invitations | `subject:invitation filename:ics older_than:30d` | Go by the meeting date, not the email date. Keep recurring meetings and threads with replies. Archiving is usually enough. |
 | Booking notices | `from:(calendly.com OR cal.com) older_than:30d` | Keep notices for future meetings. |
 | Past events | `from:(luma-mail.com OR eventbrite.com OR partiful.com) older_than:30d` | Keep future events, paid orders, and proof of attendance for credits or expenses. |
 | Expired codes | `subject:("verification code" OR "security code" OR "access code" OR "login code" OR passcode OR "one-time") older_than:7d` | Delete the codes only. Keep recovery or backup codes. If you get mail in other languages, add those words too. |
@@ -196,6 +227,8 @@ Reply with just the numbers, for example: `1, 2, 4, 6. Keep anything from Acme.`
 | Stale account notices | `subject:("new sign-in" OR "password reset") older_than:1y` | Archive rather than delete. Keep them all if you suspect a compromise. |
 
 Searches only find candidates, and no search catches everything. Never select all and delete from a search alone.
+
+**Exclusions in a search are not a safety net.** Adding `-in:sent -is:starred` looks like it protects conversations you replied to or starred. It does not. Gmail shows a conversation if any one message in it matches. In a test on a real inbox, 6 of 49 results were still conversations the owner had replied to. Check the whole conversation.
 
 ### Prompt 2: Remove What You Approved
 
@@ -220,7 +253,7 @@ Approved: [NUMBERS]. Exceptions: [ANY].
 ### Prompt 3: Go Deeper, One Year at a Time
 
 ```text
-Now review my [Promotions / Updates / Social / Forums] tab for [2026].
+Now review my [Inbox / Promotions / Updates / Social / Forums] for [2026].
 Use the same rules and format: numbered groups, read-only, wait for my
 picks. When that is done, move to 2025 and 2024, then older years.
 ```
@@ -282,6 +315,7 @@ The goal: Ops email skips the inbox, and anything urgent still reaches you.
 - **Filters act on single messages.** A reply is filtered only if it also matches.
 - **Filters cannot wait.** They act on arrival. For "archive after two days", use [Step 5](#step-5-archive-automatically-after-two-days).
 - **List word variants.** Excluding "lead" does not exclude "leads". Add both.
+- **These filters read the subject, not the body.** "Account update" with "your payment failed" in the text can still be archived. Excluding those words from the body would let most routine mail back in, because they appear in footers. Use the [weekly search](#step-6-keep-it-clean) to catch what slips through.
 - **Match addresses, not names.** Anyone can set their display name to "Google Payments".
 
 ### Filter Library
@@ -408,12 +442,16 @@ Rules:
   security executive should exclude "security alert", not "security".
 - Apply the label and Skip the Inbox only. Never choose "Delete it". Never
   turn on "Never send it to Spam".
+- If you cannot create filters yourself, give me a Gmail filter file (.xml) to
+  import. It must not include shouldNeverSpam, shouldTrash or forwardTo.
 - Ask me before applying a filter to existing mail. Leave upcoming events,
   trips, meetings and unpaid bills in the inbox.
 
 After I approve, create the filters, read them back from the settings page,
 and confirm each one saved correctly.
 ```
+
+**To import a filter file:** open it in a text editor first and check that you recognize every address and label. Then go to **Settings > See all settings > Filters and Blocked Addresses > Import filters**, choose the file, click **Open file**, review the list and click **Create filters**. Export your current filters before you start.
 
 ## Step 4: Review and Consolidate Filters
 
@@ -476,6 +514,8 @@ The script runs on Google's servers, so your computer can be off. It runs once a
 
 It leaves a conversation in the inbox if it is starred, has a draft, includes a reply from you, or has a word such as "overdue" in the subject. It starts in test mode, so the first run only lists what it would do.
 
+Two things it does not check: Gmail's **Important** marker, which Gmail adds to a lot of routine mail, and **snoozed** mail, which Gmail does not flag to scripts. A snoozed email that returns to your inbox can be archived on the next run, so star it instead.
+
 `Code.gs`
 
 ```javascript
@@ -506,11 +546,17 @@ const KEEP_IF_SUBJECT_HAS = [
 // Safety limit on how many conversations one run can archive.
 const MAX_ARCHIVED_PER_RUN = 200;
 
+// Stop cleanly before Google's 6-minute limit.
+const MAX_RUN_MS = 5 * 60 * 1000;
+
 function archiveAfterDays() {
   const labels = Gmail.Users.Labels.list('me').labels || [];
   let archived = 0;
   let failed = 0;
+  let outOfTime = false;
+  const started = Date.now();
 
+  allRules:
   for (const rule of RULES) {
     if (!(rule.days >= 1)) throw new Error('Set days to 1 or more: ' + rule.label);
 
@@ -524,7 +570,11 @@ function archiveAfterDays() {
     for (const id of findThreadIds_(label.id, rule.days)) {
       if (archived >= MAX_ARCHIVED_PER_RUN) {
         console.warn('Limit reached. The rest will be handled on the next run.');
-        return;
+        break allRules;
+      }
+      if (Date.now() - started > MAX_RUN_MS) {
+        outOfTime = true;
+        break allRules;
       }
 
       try {
@@ -552,6 +602,7 @@ function archiveAfterDays() {
   console.log((DRY_RUN ? 'Test run, nothing changed. Would archive: ' : 'Archived: ') + archived);
   // Fail at the end, so Google emails you but one bad conversation blocks nothing.
   if (failed) throw new Error(failed + ' conversation(s) could not be checked. See the log.');
+  if (outOfTime) throw new Error('Ran out of time. Clear old mail that stays under these labels, then run again.');
 }
 
 function findThreadIds_(labelId, days) {
@@ -560,7 +611,7 @@ function findThreadIds_(labelId, days) {
   do {
     const options = {
       labelIds: ['INBOX', labelId],
-      q: 'older_than:' + days + 'd',
+      q: 'older_than:' + days + 'd -is:starred',
       maxResults: 100,
     };
     if (pageToken) options.pageToken = pageToken;
@@ -571,6 +622,8 @@ function findThreadIds_(labelId, days) {
   return ids;
 }
 
+// Checks every message, because a search can miss a reply or star in the thread.
+// It ignores the Important marker on purpose: Gmail adds it to routine mail.
 function reasonToKeep_(thread, cutoff) {
   for (const message of thread.messages) {
     const labelIds = message.labelIds || [];
@@ -630,7 +683,7 @@ If your company blocks Apps Script or this permission, ask your Workspace admini
 
 ### Option B: Have Your AI Assistant Set It Up
 
-Use this with an assistant that can work in your browser while you are signed in to Google. Attach or paste the two sample files with the prompt.
+**Use Option A for a work or administrator account.** This option needs an assistant that can work in your browser while you are signed in to Google, so read [the warning above](#what-your-assistant-needs) first. Attach or paste the two sample files with the prompt.
 
 ```text
 Set up a Google Apps Script in my account [EMAIL ADDRESS] that archives
@@ -662,10 +715,18 @@ Events/Registrations: 2]
 | When | Do this |
 |---|---|
 | **Daily** | Handle what is in the inbox. Star anything that must stay. |
-| **Weekly** | Skim Spam, **Admin/Bills** and **Ops** for anything hidden by mistake. Report junk as spam. |
+| **Weekly** | Skim Spam, **Admin/Bills** and **Ops** for anything hidden by mistake, and run the search below. Report junk as spam. |
 | **Monthly** | Run Prompt 8. |
-| **Every three months** | Empty **Review/Sensitive**, review **Review/Large Attachments** and check your [storage](#free-up-storage). |
+| **Every three months** | Run the [sensitive attachment searches](#label-them-for-review) again, review **Review/Large Attachments** and check your [storage](#free-up-storage). |
 | **Twice a year** | Run [Prompt 6](#prompt-6-audit-the-filters), export your filters again, and review which apps can read your mailbox. |
+
+**Weekly search.** This looks inside the body of mail that skipped your inbox:
+
+```text
+-in:inbox -in:sent newer_than:8d {"payment failed" "past due" "final notice" "payment declined" "will be suspended"}
+```
+
+On its first test it found a real "final notice" about sales tax that was sitting unread outside the inbox.
 
 For the first two weeks, check the labels every day. That is when a bad filter shows itself.
 
@@ -675,9 +736,10 @@ For the first two weeks, check the labels every day. That is when a bad filter s
 Do my monthly inbox checkup. Read-only, then wait for my picks.
 1. List the 15 senders that put the most email in my inbox this month.
    Suggest keep, filter, or unsubscribe for each.
-2. Check the mail my filters archived this month. List anything that should
-   have reached my inbox, such as overdue, failed payment, security or
-   account notices, and propose a fix to the filter.
+2. Check the mail my filters archived this month, including the body, not
+   only the subject. List anything that should have reached my inbox, such
+   as overdue, failed payment, security or account notices, and propose a
+   fix to the filter.
 3. Check Spam for legitimate mail. Do not open links or attachments.
 4. Confirm that "Never send it to Spam" is off on every filter.
 5. List any filter, forwarding address or label that is new since last time.
@@ -785,12 +847,16 @@ Years of passport scans, tax letters and legal files are probably sitting in you
 
 ### Label Them for Review
 
-Check each search first, then create a filter that only applies the label `Review/Sensitive`. Tick **Also apply filter to matching conversations**. Leave **Skip the Inbox**, **Delete it** and **Never send it to Spam** unticked.
+1. Paste a search into Gmail and check what it finds.
+2. Select the real matches and apply the label `Review/Sensitive`.
+3. Work through the label, and remove it from anything you decide to keep.
+
+**Do not turn these searches into permanent filters.** A filter would keep adding new passports, tax forms and legal files to one label. If you miss a review, you have built an index for whoever breaks in. Put the searches on your calendar every three months instead. If you already have a filter like this, delete it and keep the label.
 
 **Identity**
 
 ```text
-has:attachment {filename:passport filename:visa filename:"drivers license" filename:"driver license" filename:ssn subject:passport subject:"driver's license" subject:"social security" subject:"birth certificate"}
+has:attachment {filename:passport filename:visa filename:"drivers license" filename:"driver license" filename:drivers_license filename:ssn subject:passport subject:"driver's license" subject:"social security" subject:"birth certificate"}
 ```
 
 **Tax**
@@ -808,7 +874,7 @@ has:attachment {filename:settlement filename:"power of attorney" filename:affida
 **Financial and Health**
 
 ```text
-has:attachment {filename:"bank statement" filename:paystub filename:"voided check" subject:"bank statement" subject:"wire instructions" subject:"medical records" subject:"lab results"}
+has:attachment {filename:"bank statement" filename:bank_statement filename:paystub filename:"voided check" subject:"bank statement" subject:"wire instructions" subject:"medical records" subject:"lab results"}
 ```
 
 Searches miss files with names like `IMG_2041.jpg` or `scan.pdf`, so also check:
@@ -820,7 +886,7 @@ Searches miss files with names like `IMG_2041.jpg` or `scan.pdf`, so also check:
 
 Add `filename:agreement` or `filename:contract` to the legal search if you want every contract. Expect a long list.
 
-> **Keep this label close to empty.** A label full of your most sensitive files is a shortcut for anyone who gets into your account. Work through it soon after you create it, and check it every three months.
+> **Keep this label close to empty.** A label full of your most sensitive files is a shortcut for anyone who gets into your account. Finish the review within a few days, until the label is empty.
 
 ### Move, Check, Then Delete
 
@@ -835,6 +901,8 @@ Do this part yourself. Do not have an AI assistant open, download or move these 
 7. **Delete the leftovers:** the file in your Downloads folder, your desktop, your phone and your computer's trash.
 8. **Empty Gmail's Trash** once you are sure. Until then, the files are still there for up to 30 days. This cannot be undone.
 
+> **On a work account, deleted does not always mean gone.** If your company uses Google Vault with a retention rule or a legal hold, administrators can still find and export the email after you empty Trash. Deleting it still protects you if someone breaks into your mailbox.
+
 Deleting your copy does not delete the recipient's. If you sent your passport to a hotel or a landlord, ask them to delete it.
 
 ### Stop New Ones From Piling Up
@@ -846,6 +914,8 @@ Deleting your copy does not delete the recipient's. If you sent your passport to
 - **Be careful with requests.** A message asking for your ID, tax forms or bank details may be a scam. Call the person on a number you already have.
 
 ### Prompt 10: Find Sensitive Attachments
+
+**For a work account, run the searches above yourself instead,** unless your company has approved the assistant for confidential mail. The prompt stops the assistant from opening files, but it still sends senders, subjects and file names to the AI provider. A file name alone can reveal a settlement, a deal or a client.
 
 ```text
 Help me find sensitive documents in my Gmail so I can move them to an
@@ -868,9 +938,8 @@ FIND
    and anything that looks like a contract or active legal matter.
 
 LABEL
-4. Propose filters that only apply the label Review/Sensitive. They must not
-   skip the inbox, mark as read, forward or delete.
-5. After I approve, create them and label the existing matches.
+4. After I approve, apply the label Review/Sensitive to the ones I pick. Do
+   not create a filter, and change nothing else.
 
 Do not move or delete any of these emails. I will do that myself after I
 have checked the copy in my vault.
@@ -884,7 +953,7 @@ have checked the copy in my vault.
 | Archived the wrong email | Search for it or open its label, and choose **Move to inbox**. |
 | Emptied Trash by mistake | It is permanent. In a work account, ask your administrator right away, because they may be able to restore it for a limited time. |
 | A filter hides important mail | Edit or delete the filter, then move the affected mail back to the inbox. |
-| Filters are a mess | Delete the new ones and use **Import filters** with the file you exported. |
+| Filters are a mess | Delete the new ones, then use **Import filters** with the file you exported. |
 | The script archived something it should not have | Delete its trigger, move the mail back, and add a keep word. |
 | Mail from a sender you unsubscribed from is missing | Look in Spam and click **Report not spam**. |
 
@@ -907,6 +976,7 @@ Each of these came up in a real cleanup or while testing these filters on real m
 
 | Date | Change |
 |---|---|
+| January 1, 2027 | After a second review: a fast track, sharing the work with an assistant, a warning about browser assistants, filter files, a weekly body search, no permanent filters for sensitive mail, and a script that reports errors and stops before Google's time limit. |
 | January 1, 2027 | After reviewer feedback: a dry-run table and batch limits in Prompt 2, a table of what your assistant needs, simpler bill labels, a wider search for one-time codes, and error handling in the script. |
 | January 1, 2027 | Added [Protect Sensitive Attachments](#protect-sensitive-attachments): a review label, searches, steps to move files to an encrypted vault, and Prompt 10. |
 | January 1, 2027 | Added [Free Up Storage](#free-up-storage): a large attachments label, space-saving searches, Prompt 9 and shortcuts to avoid. Based on the Tejas [Gmail Cleanup Tips](https://tejascybernetwork.notion.site/Project-S-Skills-Gmail-Cleanup-Tips-2e4804f8dbd480119c71e1832bb4e1ef). |
@@ -926,6 +996,9 @@ Found a better filter, or a sender domain that has changed? [Open an issue](http
 - [Gmail API permissions](https://developers.google.com/workspace/gmail/api/auth/scopes) (Google for Developers)
 - [Apps Script manifests](https://developers.google.com/apps-script/concepts/manifests) and [installable triggers](https://developers.google.com/apps-script/guides/triggers/installable) (Google for Developers)
 - [Apps Script quotas](https://developers.google.com/apps-script/guides/services/quotas) (Google for Developers)
+- [Search and filter messages](https://developers.google.com/workspace/gmail/api/guides/filtering) and [how exclusions work on conversations](https://developers.google.com/workspace/gmail/api/reference/mcp/tools_list/search_threads) (Google for Developers)
+- [Delegate and collaborate on email](https://support.google.com/mail/answer/138350) (Gmail Help)
+- [Retain Gmail messages with Vault](https://support.google.com/vault/answer/2535539) (Google Vault Help)
 
 ## License
 
