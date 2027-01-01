@@ -40,12 +40,14 @@ If you do only one thing, do [Step 3](#step-3-set-up-filters). Cleanup fixes tod
 
 This clears the backlog without sorting it, and deletes nothing. You do not need an AI assistant.
 
-1. Search `in:inbox older_than:90d {unpaid "past due" "payment due" "action required"}` and star anything you still need to handle.
-2. Search `in:inbox older_than:90d`. Tick the box at the top, then click **Select all conversations that match this search**.
-3. Give them all a new label, `Old Inbox`. Do not archive them yet.
-4. Search `label:old-inbox {newer_than:90d is:starred}`, select everything it finds and remove the label. Do the same with `label:old-inbox from:([YOUR VIPS])`. This step matters: an old conversation with a reply from yesterday also matches step 2.
-5. Search `label:old-inbox in:inbox`, select all as in step 2, and archive.
-6. Go to [Step 3](#step-3-set-up-filters) and start with filters 1, 2 and 5.
+1. [Export your current filters](#before-you-start) as a backup.
+2. Search `in:inbox older_than:90d {unpaid "past due" "payment due" "action required"}` and star anything you still need to handle.
+3. Search `in:inbox older_than:90d`. Tick the box at the top, then click **Select all conversations that match this search**.
+4. Give them all a new label, `Old Inbox`. Do not archive them yet.
+5. Search `label:old-inbox {newer_than:90d is:starred}`, select everything it finds and remove the label. Do the same with `label:old-inbox from:([YOUR VIPS])`. This step matters: an old conversation with a reply from yesterday also matches step 3.
+6. Search `label:old-inbox in:inbox`, select all as in step 3, and archive.
+7. Go to [Step 3: Set Up Filters](#step-3-set-up-filters) and add filters 1 (events), 2 (LinkedIn) and 5 (calendar replies), so the noise does not come back.
+8. Put the [weekly check](#step-6-keep-it-clean) on your calendar.
 
 To undo it, search `label:old-inbox` and move everything back to the inbox.
 
@@ -168,10 +170,20 @@ REPORTING
 
 An executive assistant or chief of staff can do much of this for you.
 
-- **Use Gmail's own delegation.** Go to **Settings > See all settings**, open the **Accounts** or **Accounts and Import** tab, and find **Grant access to your account**. Never share your password or sign-in codes. Your company may need to turn delegation on.
+- **Use Gmail's own delegation.** Go to **Settings > See all settings**, open the **Accounts** or **Accounts and Import** tab, and find **Grant access to your account**. Never share your password, passkey or sign-in codes. Your company may need to turn delegation on.
 - **Know what it opens up.** A delegate can read, send and delete your mail. Do [Protect Sensitive Attachments](#protect-sensitive-attachments) yourself first.
-- **They can do:** the cleanup and labels (Steps 1 and 2), and the daily and weekly checks. They should work from your written list of VIPs and never-delete items. Delegates may not see every setting, so agree who creates the filters.
-- **You keep:** approving what gets deleted, app permissions and the script (Step 5), anything sensitive, and emptying Trash.
+- **Settle the AI question first.** Your assistant should not connect an AI tool to your mailbox without your approval and your company's. A connector set up in their own account may not reach your mailbox at all, so they may need to do these steps by hand.
+
+| Part of the runbook | Who | How to split it |
+|---|---|---|
+| [Before You Start](#before-you-start) | Both | You write the VIP and never-delete lists, and check legal holds and AI policy. Either of you exports the filters. |
+| [Step 1: Clean Up](#step-1-clean-up) | Assistant, with your approval | They prepare the numbered list. You approve the numbers before anything goes to Trash. |
+| [Step 2: Labels](#step-2-set-up-labels) | Assistant | You agree the label names first. |
+| [Step 3](#step-3-set-up-filters) and [Step 4: Filters](#step-4-review-and-consolidate-filters) | Assistant drafts, you approve | They write and test each search. If they cannot see your filter settings, you create the filters or import the file they prepare. |
+| [Step 5: Two-day script](#step-5-archive-automatically-after-two-days) | You | It runs with your account's permission, so only you should approve it. Use Option A. |
+| [Step 6: Upkeep](#step-6-keep-it-clean) | Assistant | They do the daily and weekly checks and tell you about anything a filter hid by mistake. |
+| [Free Up Storage](#free-up-storage) | Assistant, with your approval | They list the large emails. You empty Trash. |
+| [Sensitive Attachments](#protect-sensitive-attachments) | You | Do this before you give anyone access. |
 
 ## Step 1: Clean Up
 
@@ -514,7 +526,7 @@ The script runs on Google's servers, so your computer can be off. It runs once a
 
 It leaves a conversation in the inbox if it is starred, has a draft, includes a reply from you, or has a word such as "overdue" in the subject. It starts in test mode, so the first run only lists what it would do.
 
-Two things it does not check: Gmail's **Important** marker, which Gmail adds to a lot of routine mail, and **snoozed** mail, which Gmail does not flag to scripts. A snoozed email that returns to your inbox can be archived on the next run, so star it instead.
+Two things it does not check: Gmail's **Important** marker, which Gmail adds to a lot of routine mail (the script has an optional line to turn this on), and **snoozed** mail, which Gmail does not flag to scripts. A snoozed email that returns to your inbox can be archived on the next run, so star it instead.
 
 `Code.gs`
 
@@ -631,6 +643,8 @@ function reasonToKeep_(thread, cutoff) {
     if (labelIds.includes('STARRED')) return 'starred';
     if (labelIds.includes('DRAFT')) return 'has a draft';
     if (labelIds.includes('SENT')) return 'you replied';
+    // To keep Important mail too, remove the two slashes from the next line.
+    // if (labelIds.includes('IMPORTANT')) return 'marked Important';
     if (Number(message.internalDate) > cutoff) return 'recent message';
 
     const subject = subjectOf_(message).toLowerCase();
@@ -976,6 +990,7 @@ Each of these came up in a real cleanup or while testing these filters on real m
 
 | Date | Change |
 |---|---|
+| January 1, 2027 | After a third review: a table of who does what when you share the work, a filter backup and weekly check in the Fast Track, and an optional line in the script to keep Important mail. |
 | January 1, 2027 | After a second review: a fast track, sharing the work with an assistant, a warning about browser assistants, filter files, a weekly body search, no permanent filters for sensitive mail, and a script that reports errors and stops before Google's time limit. |
 | January 1, 2027 | After reviewer feedback: a dry-run table and batch limits in Prompt 2, a table of what your assistant needs, simpler bill labels, a wider search for one-time codes, and error handling in the script. |
 | January 1, 2027 | Added [Protect Sensitive Attachments](#protect-sensitive-attachments): a review label, searches, steps to move files to an encrypted vault, and Prompt 10. |
