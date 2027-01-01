@@ -1,3 +1,14 @@
+![Executive Inbox Cleanup Runbook: clear an overloaded Gmail inbox with AI, and keep it clear. By Anshu Gupta, Founder and CISO, Fixin Security, with the Tejas, G-CISO and Fixin Security logos.](../assets/banner-executive-inbox-cleanup-runbook.jpg)
+
+<p align="center">
+<a href="https://www.anshugupta.com/"><img src="../assets/social/btn-website.png" height="34" alt="Website"></a>
+<a href="https://www.linkedin.com/in/fromanshu/"><img src="../assets/social/btn-linkedin.png" height="34" alt="LinkedIn"></a>
+<a href="https://www.youtube.com/@tohimanshu"><img src="../assets/social/btn-youtube.png" height="34" alt="YouTube"></a>
+<a href="https://twitter.com/fromanshu"><img src="../assets/social/btn-x.png" height="34" alt="X"></a>
+<a href="https://www.instagram.com/fromanshugupta/"><img src="../assets/social/btn-instagram.png" height="34" alt="Instagram"></a>
+<a href="https://calendly.com/fixinsecurity/30-minute-consult"><img src="../assets/social/btn-book.png" height="34" alt="Book a Call"></a>
+</p>
+
 # Executive Inbox Cleanup Runbook
 
 **Prompts, filters, a sample script and safety rules for clearing an overloaded Gmail inbox with an AI assistant, and keeping it clear.** By [Anshu Gupta](https://www.linkedin.com/in/fromanshu/).

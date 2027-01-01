@@ -1,4 +1,13 @@
-![Career and Life Resources: free checklists and guides you can put to work today, starting with the Amex Platinum 2027 checklist. By Anshu Gupta, with the Tejas, G-CISO and Fixin Security logos.](assets/banner.jpg)
+![Career and Life Resources: free checklists and guides you can put to work today, including an inbox cleanup runbook, Amex Platinum 2027, a power outage checklist and emergency preparation. By Anshu Gupta, Founder and CISO, Fixin Security, with the Tejas, G-CISO and Fixin Security logos.](assets/banner.jpg)
+
+<p align="center">
+<a href="https://www.anshugupta.com/"><img src="assets/social/btn-website.png" height="34" alt="Website"></a>
+<a href="https://www.linkedin.com/in/fromanshu/"><img src="assets/social/btn-linkedin.png" height="34" alt="LinkedIn"></a>
+<a href="https://www.youtube.com/@tohimanshu"><img src="assets/social/btn-youtube.png" height="34" alt="YouTube"></a>
+<a href="https://twitter.com/fromanshu"><img src="assets/social/btn-x.png" height="34" alt="X"></a>
+<a href="https://www.instagram.com/fromanshugupta/"><img src="assets/social/btn-instagram.png" height="34" alt="Instagram"></a>
+<a href="https://calendly.com/fixinsecurity/30-minute-consult"><img src="assets/social/btn-book.png" height="34" alt="Book a Call"></a>
+</p>
 
 # Career and Life Resources
 
