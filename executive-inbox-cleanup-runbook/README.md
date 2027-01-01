@@ -8,7 +8,7 @@ Cognitive overload is a real problem for executives, and managing email well is 
 
 **Last updated:** January 1, 2027 | **Works with:** Gmail and Google Workspace, and any AI assistant that can work in your mailbox. The approach also suits Outlook, but the filters and script are Gmail only.
 
-**Jump to:** [Quick start](#quick-start) | [Safety rules](#safety-rules) | [Before you start](#before-you-start) | [Step 1: Clean up](#step-1-clean-up) | [Step 2: Labels](#step-2-set-up-labels) | [Step 3: Filters](#step-3-set-up-filters) | [Step 4: Review filters](#step-4-review-and-consolidate-filters) | [Never send it to Spam](#keep-never-send-it-to-spam-off) | [Step 5: Delayed archive](#step-5-archive-automatically-after-two-days) | [Upkeep](#step-6-keep-it-clean) | [Free up storage](#free-up-storage) | [Undo](#how-to-undo-things) | [Lessons learned](#lessons-learned)
+**Jump to:** [Quick start](#quick-start) | [Safety rules](#safety-rules) | [Before you start](#before-you-start) | [Step 1: Clean up](#step-1-clean-up) | [Step 2: Labels](#step-2-set-up-labels) | [Step 3: Filters](#step-3-set-up-filters) | [Step 4: Review filters](#step-4-review-and-consolidate-filters) | [Never send it to Spam](#keep-never-send-it-to-spam-off) | [Step 5: Delayed archive](#step-5-archive-automatically-after-two-days) | [Upkeep](#step-6-keep-it-clean) | [Free up storage](#free-up-storage) | [Sensitive attachments](#protect-sensitive-attachments) | [Undo](#how-to-undo-things) | [Lessons learned](#lessons-learned)
 
 ## Quick Start
 
@@ -35,6 +35,8 @@ If you do only one thing, do [Step 3](#step-3-set-up-filters). Cleanup fixes tod
 | **People** | Any conversation you replied to, and mail from family, your board, your manager, your team, customers, lawyers and recruiters |
 | **Proof** | Orders, tickets, travel, event confirmations you need for expenses or continuing education credits |
 | **Flagged** | Starred, important or snoozed mail, and conversations with an unsent draft |
+
+**One exception:** passport scans, tax letters and legal files should not sit in your mailbox forever. Once a copy is safely in an encrypted vault, you can delete the email yourself. See [Protect Sensitive Attachments](#protect-sensitive-attachments).
 
 ### Must Always Reach Your Inbox
 
@@ -219,7 +221,7 @@ Use a few top-level labels and nest everything else under them. A long label lis
 | **Events** | Registrations, Reminders, Host Notices | Skips the inbox, or leaves after two days |
 | **Newsletters** | One sub-label per newsletter, or by topic | Skips the inbox. Read on your schedule. |
 | **Money In** | Payouts, Client Payments | **Label only. Always stays in the inbox.** |
-| **Review** | Large Attachments | **Label only.** A list to work through when you need [storage space](#free-up-storage). |
+| **Review** | Large Attachments, Sensitive | **Label only.** Lists to work through for [storage space](#free-up-storage) and [privacy](#protect-sensitive-attachments). |
 
 ### Prompt 4: Create the Labels
 
@@ -621,7 +623,7 @@ Events/Registrations: 2]
 | **Daily** | Handle what is in the inbox. Star anything that must stay. |
 | **Weekly** | Skim Spam, **Admin/Bills** and **Ops** for anything hidden by mistake. Report junk as spam. |
 | **Monthly** | Run Prompt 8. |
-| **Every three months** | Review **Review/Large Attachments** and check your [storage](#free-up-storage). |
+| **Every three months** | Empty **Review/Sensitive**, review **Review/Large Attachments** and check your [storage](#free-up-storage). |
 | **Twice a year** | Run [Prompt 6](#prompt-6-audit-the-filters), export your filters again, and review which apps can read your mailbox. |
 
 For the first two weeks, check the labels every day. That is when a bad filter shows itself.
@@ -725,6 +727,114 @@ These tips are common in Gmail cleanup guides, and each can cost you something i
 - **Deleting everything older than five years.** That can include contracts, tax records and family mail.
 - **A filter that deletes "after 30 days".** Gmail filters act on arrival and cannot wait. A filter set to delete would delete new mail right away.
 
+## Protect Sensitive Attachments
+
+Years of passport scans, tax letters and legal files are probably sitting in your mailbox. Anyone who gets into your account can search for them in seconds. Move them to an encrypted vault, then delete the emails.
+
+### What to Look For
+
+| Type | Examples |
+|---|---|
+| **Identity** | Passport, driver's license, visa, birth certificate, Social Security card |
+| **Tax** | Tax returns, W-2, W-9, 1099, K-1, letters from a tax agency |
+| **Legal** | Contracts, settlements, powers of attorney, wills, court papers |
+| **Financial** | Bank statements, pay stubs, voided checks, wire instructions, loan applications |
+| **Health and family** | Medical records, insurance cards, children's school and ID documents |
+| **Access** | Passwords, recovery codes, private keys. Change or replace these. Deleting the email is not enough. |
+
+### Label Them for Review
+
+Check each search first, then create a filter that only applies the label `Review/Sensitive`. Tick **Also apply filter to matching conversations**. Leave **Skip the Inbox**, **Delete it** and **Never send it to Spam** unticked.
+
+**Identity**
+
+```text
+has:attachment {filename:passport filename:visa filename:"drivers license" filename:"driver license" filename:ssn subject:passport subject:"driver's license" subject:"social security" subject:"birth certificate"}
+```
+
+**Tax**
+
+```text
+has:attachment {filename:w2 filename:"w-2" filename:w9 filename:"w-9" filename:1099 filename:1040 filename:"k-1" filename:tax subject:"w-2" subject:"w-9" subject:1099 subject:"tax return" subject:"tax documents" subject:"tax letter"}
+```
+
+**Legal**
+
+```text
+has:attachment {filename:settlement filename:"power of attorney" filename:affidavit filename:nda subject:settlement subject:"power of attorney" subject:"attorney-client" subject:"court"}
+```
+
+**Financial and Health**
+
+```text
+has:attachment {filename:"bank statement" filename:paystub filename:"voided check" subject:"bank statement" subject:"wire instructions" subject:"medical records" subject:"lab results"}
+```
+
+Searches miss files with names like `IMG_2041.jpg` or `scan.pdf`, so also check:
+
+- **Your Sent mail.** Most ID scans are ones you sent: `in:sent has:attachment filename:(jpg OR jpeg OR png OR pdf)`
+- **Files you emailed to yourself:** `from:me to:me has:attachment`
+- **Mail with people who ask for documents:** your accountant, lawyer, bank, landlord, travel agent, HR and event venues
+- **Long conversations.** A tax form can sit in the middle of an ordinary thread about a booking.
+
+Add `filename:agreement` or `filename:contract` to the legal search if you want every contract. Expect a long list.
+
+> **Keep this label close to empty.** A label full of your most sensitive files is a shortcut for anyone who gets into your account. Work through it soon after you create it, and check it every three months.
+
+### Move, Check, Then Delete
+
+Do this part yourself. Do not have an AI assistant open, download or move these files.
+
+1. **Choose an encrypted vault.** Use a password manager that stores files, or an encrypted drive or folder that only you can unlock. Ordinary cloud folders, including Google Drive, are not a vault. Anyone who gets into your Google account can usually open your Drive too. For work files, use the system your company approves.
+2. **Protect the vault** with a strong, unique password and two-factor authentication. Store the recovery key somewhere else, not in your email.
+3. **Save the file to the vault** with a clear name, such as `2026 Tax Return`.
+4. **Open the saved copy** to check that it is complete and readable. Make sure the vault is backed up.
+5. **Check that you can delete the email.** Keep it if it is under a legal hold, or if the message itself is evidence, such as who agreed to what and when. If you need the message too, save it to the vault as a PDF.
+6. **Delete the email,** including the copy in Sent and any replies or forwards that carry the file.
+7. **Delete the leftovers:** the file in your Downloads folder, your desktop, your phone and your computer's trash.
+8. **Empty Gmail's Trash** once you are sure. Until then, the files are still there for up to 30 days. This cannot be undone.
+
+Deleting your copy does not delete the recipient's. If you sent your passport to a hotel or a landlord, ask them to delete it.
+
+### Stop New Ones From Piling Up
+
+- **Use a secure portal** when your accountant, lawyer or bank offers one, instead of an email attachment.
+- **If you must send a file,** share an encrypted link that expires. Send the password another way, such as by phone.
+- **Do not rely on Gmail's confidential mode.** It limits forwarding and downloading, but recipients can still take a screenshot, and it is not end-to-end encryption.
+- **Share less.** Ask whether they really need the document. Cover numbers they do not need.
+- **Be careful with requests.** A message asking for your ID, tax forms or bank details may be a scam. Call the person on a number you already have.
+
+### Prompt 10: Find Sensitive Attachments
+
+```text
+Help me find sensitive documents in my Gmail so I can move them to an
+encrypted vault. Follow the ground rules from Prompt 0. Read-only until I
+approve.
+
+PRIVACY
+- Work only from senders, subjects, dates and file names. Do not open,
+  download, preview, copy or summarize any attachment.
+- Do not repeat ID, tax, account or card numbers in your answer. If you see
+  one in a subject or preview, write [hidden].
+- Do not save any of this to memory, files or another app.
+
+FIND
+1. Search for identity, tax, legal, financial and health documents, including
+   Sent mail, mail I sent to myself, and attachments inside long threads.
+2. Show a numbered table: type, date, sender or recipient, file name, and
+   whether I sent or received it.
+3. List separately: unclear file names such as scan.pdf that I should check,
+   and anything that looks like a contract or active legal matter.
+
+LABEL
+4. Propose filters that only apply the label Review/Sensitive. They must not
+   skip the inbox, mark as read, forward or delete.
+5. After I approve, create them and label the existing matches.
+
+Do not move or delete any of these emails. I will do that myself after I
+have checked the copy in my vault.
+```
+
 ## How to Undo Things
 
 | Problem | Fix |
@@ -742,7 +852,7 @@ These tips are common in Gmail cleanup guides, and each can cost you something i
 Each of these came up in a real cleanup or while testing these filters on real mail.
 
 - **One address can send both noise and money.** The LinkedIn address that announces comments also sends ad receipts. Zoom sends recordings and bills from the same domain.
-- **Common words match the wrong mail.** A filter for "accepted" caught a "registration not accepted" notice. "Application received" caught an invitation-only dinner.
+- **Common words match the wrong mail.** A search for driver's "license" files mostly found event license agreements. A filter for "accepted" caught a "registration not accepted" notice. "Application received" caught an invitation-only dinner.
 - **Your industry's words can break a filter.** Excluding "security" from a job alert filter would leave every security job in a security executive's inbox.
 - **Bounces deserve a look.** Some showed that an important message never arrived. Others sat inside live conversations.
 - **Filters can hide people you care about.** Personal messages were missed because old filters labeled and archived them. Never skip the inbox for a person.
@@ -756,6 +866,7 @@ Each of these came up in a real cleanup or while testing these filters on real m
 
 | Date | Change |
 |---|---|
+| January 1, 2027 | Added [Protect Sensitive Attachments](#protect-sensitive-attachments): a review label, searches, steps to move files to an encrypted vault, and Prompt 10. |
 | January 1, 2027 | Added [Free Up Storage](#free-up-storage): a large attachments label, space-saving searches, Prompt 9 and shortcuts to avoid. Based on the Tejas [Gmail Cleanup Tips](https://tejascybernetwork.notion.site/Project-S-Skills-Gmail-Cleanup-Tips-2e4804f8dbd480119c71e1832bb4e1ef). |
 | December 31, 2026 | First version |
 
@@ -766,6 +877,7 @@ Found a better filter, or a sender domain that has changed? [Open an issue](http
 - [Create rules to filter your emails](https://support.google.com/mail/answer/6579) (Gmail Help)
 - [Manage your subscriptions in Gmail](https://support.google.com/mail/answer/15621070) (Gmail Help)
 - [Gmail search operators](https://support.google.com/mail/answer/7190) (Gmail Help)
+- [Confidential mode](https://support.google.com/mail/answer/7674059) (Gmail Help)
 - [Manage your storage in Drive, Gmail and Photos](https://support.google.com/mail/answer/6374270) (Gmail Help)
 - [Block senders, report spam and report phishing](https://support.google.com/mail/answer/8151) (Gmail Help)
 - [Manage Gmail filters](https://developers.google.com/workspace/gmail/api/guides/filter_settings) (Google for Developers)
