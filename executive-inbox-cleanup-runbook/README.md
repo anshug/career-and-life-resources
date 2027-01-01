@@ -6,9 +6,9 @@ Cognitive overload is a real problem for executives, and managing email well is 
 
 **[Read it as a web page](https://anshug.github.io/career-and-life-resources/executive-inbox-cleanup-runbook/)**, with a copy button on every prompt and filter.
 
-**Last updated:** December 31, 2026 | **Works with:** Gmail and Google Workspace, and any AI assistant that can work in your mailbox. The approach also suits Outlook, but the filters and script are Gmail only.
+**Last updated:** January 1, 2027 | **Works with:** Gmail and Google Workspace, and any AI assistant that can work in your mailbox. The approach also suits Outlook, but the filters and script are Gmail only.
 
-**Jump to:** [Quick start](#quick-start) | [Safety rules](#safety-rules) | [Before you start](#before-you-start) | [Step 1: Clean up](#step-1-clean-up) | [Step 2: Labels](#step-2-set-up-labels) | [Step 3: Filters](#step-3-set-up-filters) | [Step 4: Review filters](#step-4-review-and-consolidate-filters) | [Never send it to Spam](#keep-never-send-it-to-spam-off) | [Step 5: Delayed archive](#step-5-archive-automatically-after-two-days) | [Upkeep](#step-6-keep-it-clean) | [Undo](#how-to-undo-things) | [Lessons learned](#lessons-learned)
+**Jump to:** [Quick start](#quick-start) | [Safety rules](#safety-rules) | [Before you start](#before-you-start) | [Step 1: Clean up](#step-1-clean-up) | [Step 2: Labels](#step-2-set-up-labels) | [Step 3: Filters](#step-3-set-up-filters) | [Step 4: Review filters](#step-4-review-and-consolidate-filters) | [Never send it to Spam](#keep-never-send-it-to-spam-off) | [Step 5: Delayed archive](#step-5-archive-automatically-after-two-days) | [Upkeep](#step-6-keep-it-clean) | [Free up storage](#free-up-storage) | [Undo](#how-to-undo-things) | [Lessons learned](#lessons-learned)
 
 ## Quick Start
 
@@ -16,6 +16,8 @@ Cognitive overload is a real problem for executives, and managing email well is 
 2. Paste [Prompt 0](#prompt-0-ground-rules) into your AI assistant. It sets the rules for everything after it.
 3. Run Prompts 1 to 7 in order. Each one shows you a list and waits for your approval.
 4. Put the [weekly and monthly checks](#step-6-keep-it-clean) on your calendar.
+
+Running out of space? Go to [Free Up Storage](#free-up-storage) first. A full account can stop you from sending and receiving email.
 
 If you do only one thing, do [Step 3](#step-3-set-up-filters). Cleanup fixes today's inbox. Filters fix every day after that.
 
@@ -217,14 +219,15 @@ Use a few top-level labels and nest everything else under them. A long label lis
 | **Events** | Registrations, Reminders, Host Notices | Skips the inbox, or leaves after two days |
 | **Newsletters** | One sub-label per newsletter, or by topic | Skips the inbox. Read on your schedule. |
 | **Money In** | Payouts, Client Payments | **Label only. Always stays in the inbox.** |
+| **Review** | Large Attachments | **Label only.** A list to work through when you need [storage space](#free-up-storage). |
 
 ### Prompt 4: Create the Labels
 
 ```text
 Review my current labels and propose a simpler structure. Change nothing yet.
 
-- Use no more than 5 or 6 top-level labels: Admin, Ops, Events, Newsletters,
-  Money In, and [ANY OTHERS]. Nest everything else, such as Ops/LinkedIn.
+- Use no more than 6 or 7 top-level labels: Admin, Ops, Events, Newsletters,
+  Money In, Review, and [ANY OTHERS]. Nest everything else, such as Ops/LinkedIn.
 - Show old name > new name for each label, with conversation counts.
 - Flag empty, duplicate or unused labels. Do not delete any without my OK.
 - List every filter that uses a label you want to rename.
@@ -618,6 +621,7 @@ Events/Registrations: 2]
 | **Daily** | Handle what is in the inbox. Star anything that must stay. |
 | **Weekly** | Skim Spam, **Admin/Bills** and **Ops** for anything hidden by mistake. Report junk as spam. |
 | **Monthly** | Run Prompt 8. |
+| **Every three months** | Review **Review/Large Attachments** and check your [storage](#free-up-storage). |
 | **Twice a year** | Run [Prompt 6](#prompt-6-audit-the-filters), export your filters again, and review which apps can read your mailbox. |
 
 For the first two weeks, check the labels every day. That is when a bad filter shows itself.
@@ -636,12 +640,98 @@ Do my monthly inbox checkup. Read-only, then wait for my picks.
 5. List any filter, forwarding address or label that is new since last time.
 ```
 
+## Free Up Storage
+
+Archiving clears your inbox, but it does not free any space. Use this section if your account is close to full.
+
+### Check What Is Using the Space
+
+Open [one.google.com/storage](https://one.google.com/storage) first. Gmail, Drive and Photos share the same storage, and a free account has 15 GB. If Drive or Photos is the real problem, cleaning up email will not help much. Google's [storage manager](https://one.google.com/storage/management) lists your largest items in all three. Work accounts have different limits, so check with your administrator.
+
+### Label Large Attachments for Review
+
+Have Gmail collect every large email under one label, so you can review them whenever you need space.
+
+```text
+has:attachment larger:10M
+```
+
+1. Paste that into the Gmail search bar and check what it finds.
+2. Click **Show search options > Create filter**.
+3. Choose **Apply the label** and create `Review/Large Attachments`.
+4. Tick **Also apply filter to matching conversations** to include the mail you already have.
+5. Leave **Skip the Inbox**, **Delete it** and **Never send it to Spam** unticked.
+
+If 10 MB finds too little, try `larger:5M`. Start with the oldest mail under the label.
+
+**Large does not mean unimportant.** In one real mailbox, nearly every email over 10 MB came from a person: venue quotes, signed letters, slide decks and event photos. Review them one by one.
+
+### Searches That Find the Most Space
+
+| Search | What it finds |
+|---|---|
+| `has:attachment larger:10M older_than:2y` | Old and large. The best place to start. |
+| `in:sent has:attachment larger:5M` | Large files you sent. You often still have the original. |
+| `larger:10M -has:attachment` | Large emails without a regular attachment |
+| `filename:(mp4 OR mov OR zip) larger:5M` | Videos and archives |
+| `filename:(pptx OR pdf) larger:5M older_than:1y` | Old decks and documents. Check for contracts. |
+| `category:promotions older_than:1y` | Old marketing. Review by sender, because receipts land here too. |
+
+Gmail cannot sort by size. To see the biggest first, raise the number: try `larger:20M`, then `larger:10M`, then `larger:5M`.
+
+### Before You Delete a Large Email
+
+- **Save the file first** if you might need it. Gmail cannot remove an attachment and keep the message. Saving it to the same account's Drive uses the same storage, so save it to your computer or another approved location.
+- **Check the whole conversation.** Deleting a conversation deletes every message in it. To delete one message, open it and choose **Delete this message** from its own menu.
+- **Keep** contracts, signed documents, tax files and anything under a legal hold, whatever the size.
+
+### Get the Space Back
+
+Email in Trash and Spam still counts toward your storage until it is permanently deleted, which happens automatically after 30 days. To get the space back sooner:
+
+1. Look through Trash and Spam for anything deleted or flagged by mistake.
+2. Click **Empty Trash now**, and **Delete all spam messages now**. **This cannot be undone,** so do it yourself and do not hand it to your AI assistant.
+3. Allow up to 72 hours for Google to update your storage total.
+
+**Google Photos:** deleting a photo there can also remove it from your phone and other synced devices. Check before you clean up.
+
+### Prompt 9: Find the Space Hogs
+
+```text
+Help me free up storage in Gmail. Read-only until I approve. Follow the
+ground rules from Prompt 0.
+
+1. Find emails with attachments larger than 10 MB, including Sent mail. If
+   there are fewer than 20, try 5 MB.
+2. Show me a numbered table, largest first: sender, subject, date, size, file
+   names, whether I replied, and your recommendation: SAFE TO REMOVE, NOT
+   SURE, or KEEP.
+3. Mark as KEEP any contracts, signed documents, invoices, receipts, tax,
+   legal or insurance files, and anything from my VIPs.
+4. Estimate how much space the SAFE TO REMOVE items would free.
+5. Propose a filter that labels new large emails Review/Large Attachments.
+   It must only apply the label. It must not skip the inbox or delete.
+
+Wait for my picks. Remind me to save any file I want to keep. Then move only
+the approved emails to Trash. Do not empty Trash or Spam.
+```
+
+### Shortcuts to Avoid
+
+These tips are common in Gmail cleanup guides, and each can cost you something important:
+
+- **Deleting everything in Promotions, Social or Updates.** Updates holds receipts, bills, statements and account notices.
+- **Deleting everything from "noreply" addresses.** Banks, tax services and security alerts use them too.
+- **Deleting everything older than five years.** That can include contracts, tax records and family mail.
+- **A filter that deletes "after 30 days".** Gmail filters act on arrival and cannot wait. A filter set to delete would delete new mail right away.
+
 ## How to Undo Things
 
 | Problem | Fix |
 |---|---|
 | Deleted the wrong email | Search `in:trash from:[sender]`, select it, and choose **Move to > Inbox**. You have 30 days. |
 | Archived the wrong email | Search for it or open its label, and choose **Move to inbox**. |
+| Emptied Trash by mistake | It is permanent. In a work account, ask your administrator right away, because they may be able to restore it for a limited time. |
 | A filter hides important mail | Edit or delete the filter, then move the affected mail back to the inbox. |
 | Filters are a mess | Delete the new ones and use **Import filters** with the file you exported. |
 | The script archived something it should not have | Delete its trigger, move the mail back, and add a keep word. |
@@ -666,6 +756,7 @@ Each of these came up in a real cleanup or while testing these filters on real m
 
 | Date | Change |
 |---|---|
+| January 1, 2027 | Added [Free Up Storage](#free-up-storage): a large attachments label, space-saving searches, Prompt 9 and shortcuts to avoid. Based on the Tejas [Gmail Cleanup Tips](https://tejascybernetwork.notion.site/Project-S-Skills-Gmail-Cleanup-Tips-2e4804f8dbd480119c71e1832bb4e1ef). |
 | December 31, 2026 | First version |
 
 Found a better filter, or a sender domain that has changed? [Open an issue](https://github.com/anshug/career-and-life-resources/issues).
@@ -674,6 +765,8 @@ Found a better filter, or a sender domain that has changed? [Open an issue](http
 
 - [Create rules to filter your emails](https://support.google.com/mail/answer/6579) (Gmail Help)
 - [Manage your subscriptions in Gmail](https://support.google.com/mail/answer/15621070) (Gmail Help)
+- [Gmail search operators](https://support.google.com/mail/answer/7190) (Gmail Help)
+- [Manage your storage in Drive, Gmail and Photos](https://support.google.com/mail/answer/6374270) (Gmail Help)
 - [Block senders, report spam and report phishing](https://support.google.com/mail/answer/8151) (Gmail Help)
 - [Manage Gmail filters](https://developers.google.com/workspace/gmail/api/guides/filter_settings) (Google for Developers)
 - [Gmail API permissions](https://developers.google.com/workspace/gmail/api/auth/scopes) (Google for Developers)
